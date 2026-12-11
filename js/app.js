@@ -5,7 +5,7 @@ import { SEED_FOODS, SEED_TEMPLATES, SEED_IMG, SEED_VERSION } from './seed.js';
 import * as G from './charts.js';
 import * as L from './lock.js';
 
-const APP_VERSION = '1.9.4';
+const APP_VERSION = '1.10.0';
 const DEFAULTS = {
   key: 'settings', lang: 'fr', name: '', intro: 'power', kcal: 1900, p: 170, c: 170, f: 60, water: 3000,
   targetWeight: null, lastBackup: null, seeded: false, firstUse: null,
@@ -595,6 +595,8 @@ async function vSettings() {
       <p class="muted">${t('lastBackup', { d: st.lastBackup ? new Date(st.lastBackup).toLocaleString(locale()) : t('never') })}</p>
       <div class="row gap"><button class="btn primary grow" data-act="export">${I.down}<span>${t('exportBtn')}</span></button>
       <label class="btn ghost grow">${I.up}<span>${t('importBtn')}</span><input type="file" accept=".json,application/json" data-change="import" hidden></label></div></section>
+    <section class="card"><b>${t('photosPack')}</b><p class="muted">${t('photosPackText')}</p>
+      <label class="btn ghost full">${I.camera}<span>${t('photosPackBtn')}</span><input type="file" accept=".json,application/json" data-change="photopack" hidden></label></section>
     <section class="card"><b>${t('install')}</b><p class="muted">${t('installText')}</p></section>
     <section class="card"><b>${t('storage')}</b>
       <p class="muted">${persisted === true ? '🔒 ' + t('persisted') : '⚠️ ' + t('notPersisted')}${usage != null ? '<br>' + t('used', { n: (usage / 1048576).toFixed(1) + ' MB' }) : ''}</p>
@@ -841,6 +843,17 @@ const CHANGE = {
       <div class="grid2"><label class="field"><span>${t('newPin')}</span><input id="newpin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>
         <label class="field"><span>${t('newPin2')}</span><input id="newpin2" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label></div>
       <button class="btn primary full" data-act="lockon">${I.faceid}<span>${t('lockActivate')}</span></button>`);
+  },
+  async photopack(el) {
+    const f = el.files && el.files[0]; el.value = ''; if (!f) return;
+    let pack; try { pack = JSON.parse(await f.text()); } catch (e) { return toast(t('invalidFile')); }
+    if (!pack || pack.app !== 'nutritrack-photos' || typeof pack.photos !== 'object') return toast(t('invalidFile'));
+    let n = 0;
+    for (const food of S.foods) {
+      const img = pack.photos[food.id];
+      if (typeof img === 'string' && img.startsWith('data:image/') && !food.img) { food.img = img; await db.put('foods', food); n++; }
+    }
+    toast(t('photosAdded', { n })); render();
   },
   async introfile(el) {
     const f = el.files && el.files[0]; el.value = ''; if (!f) return;

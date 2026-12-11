@@ -1,5 +1,5 @@
 // Offline-first service worker: the whole app is cached at install, then served from cache.
-const VERSION = 'nutritrack-v1.9.4';
+const VERSION = 'nutritrack-v1.10.0';
 const ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/db.js', 'js/calc.js', 'js/i18n.js', 'js/seed.js', 'js/charts.js', 'js/lock.js',
