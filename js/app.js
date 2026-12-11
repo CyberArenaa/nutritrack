@@ -5,7 +5,7 @@ import { SEED_FOODS, SEED_TEMPLATES, SEED_IMG, SEED_VERSION } from './seed.js';
 import * as G from './charts.js';
 import * as L from './lock.js';
 
-const APP_VERSION = '1.10.0';
+const APP_VERSION = '1.10.1';
 const DEFAULTS = {
   key: 'settings', lang: 'fr', name: '', intro: 'power', kcal: 1900, p: 170, c: 170, f: 60, water: 3000,
   targetWeight: null, lastBackup: null, seeded: false, firstUse: null,

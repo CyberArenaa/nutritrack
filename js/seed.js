@@ -68,4 +68,6 @@ export const SEED_TEMPLATES = [
 ];
 
 // Bundled product photos (free licences, see img/CREDITS.md). Your own photo always wins.
-export const SEED_IMG = {};
+export const SEED_IMG = Object.fromEntries(
+  ["banana", "bar", "whey", "basmati_ck", "basmati_raw", "beef", "bread", "chicken_ck", "chicken_raw", "choco85", "creatine", "cucumber", "egg", "eggwhite", "fries", "granola", "kefta", "lentils_ck", "lentils_raw", "lettuce", "milk", "oats", "pb", "perly", "potato_boiled", "potato_raw", "rice_ck", "rice_raw", "ricecake", "sardine", "sardine_fresh", "sardine_grill", "tomato", "tuna", "turkey_raw", "zott", "turkey_ck", "kefta_ck", "beef_ck", "egg_ck"]
+    .map(id => ['seed-' + id, `img/foods/${id}.jpg`]));

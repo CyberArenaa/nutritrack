@@ -1,9 +1,10 @@
 // Offline-first service worker: the whole app is cached at install, then served from cache.
-const VERSION = 'nutritrack-v1.10.0';
+const VERSION = 'nutritrack-v1.10.1';
 const ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/db.js', 'js/calc.js', 'js/i18n.js', 'js/seed.js', 'js/charts.js', 'js/lock.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
+  'img/foods/banana.jpg', 'img/foods/bar.jpg', 'img/foods/basmati_ck.jpg', 'img/foods/basmati_raw.jpg', 'img/foods/beef.jpg', 'img/foods/bread.jpg', 'img/foods/chicken_ck.jpg', 'img/foods/chicken_raw.jpg', 'img/foods/choco85.jpg', 'img/foods/creatine.jpg', 'img/foods/cucumber.jpg', 'img/foods/egg.jpg', 'img/foods/eggwhite.jpg', 'img/foods/fries.jpg', 'img/foods/granola.jpg', 'img/foods/kefta.jpg', 'img/foods/lentils_ck.jpg', 'img/foods/lentils_raw.jpg', 'img/foods/lettuce.jpg', 'img/foods/milk.jpg', 'img/foods/oats.jpg', 'img/foods/pb.jpg', 'img/foods/perly.jpg', 'img/foods/potato_boiled.jpg', 'img/foods/potato_raw.jpg', 'img/foods/rice_ck.jpg', 'img/foods/rice_raw.jpg', 'img/foods/ricecake.jpg', 'img/foods/sardine.jpg', 'img/foods/sardine_fresh.jpg', 'img/foods/sardine_grill.jpg', 'img/foods/tomato.jpg', 'img/foods/tuna.jpg', 'img/foods/turkey_raw.jpg', 'img/foods/whey.jpg', 'img/foods/zott.jpg', 'img/foods/turkey_ck.jpg', 'img/foods/kefta_ck.jpg', 'img/foods/beef_ck.jpg', 'img/foods/egg_ck.jpg',
 ];
 
 self.addEventListener('install', e => {
