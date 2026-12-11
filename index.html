@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NutriTrack">
+  <meta name="description" content="Suivi nutrition personnel, 100 % hors-ligne">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+  <script>try { document.documentElement.dataset.intro = localStorage.getItem('nt-intro') || 'power'; } catch (e) {}</script>
+  <title>NutriTrack</title>
+</head>
+<body>
+  <div id="splash" aria-hidden="true">
+    <div class="sp-glow"></div>
+    <svg class="sp-logo" viewBox="0 0 512 512">
+      <defs><linearGradient id="spbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22201c"/><stop offset=".55" stop-color="#111012"/><stop offset="1" stop-color="#09090a"/></linearGradient>
+        <linearGradient id="spa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8ebcc"/><stop offset="1" stop-color="#c39d5e"/></linearGradient>
+        <linearGradient id="spb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d3daff"/><stop offset="1" stop-color="#8193e6"/></linearGradient></defs>
+      <rect width="512" height="512" rx="114" fill="url(#spbg)"/>
+      <circle cx="256" cy="256" r="148" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="26"/>
+      <circle cx="256" cy="256" r="100" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="26"/>
+      <circle class="sp-arc" cx="256" cy="256" r="148" fill="none" stroke="url(#spa)" stroke-width="26" stroke-linecap="round" pathLength="100" transform="rotate(-90 256 256)"/>
+      <circle class="sp-arc2" cx="256" cy="256" r="100" fill="none" stroke="url(#spb)" stroke-width="26" stroke-linecap="round" pathLength="100" transform="rotate(-90 256 256)"/>
+      <circle class="sp-drop" cx="256" cy="256" r="16" fill="#e6cf9f"/>
+    </svg>
+    <div class="sp-power">
+      <div class="aura a1"></div><div class="aura a2"></div><div class="aura a3"></div>
+      <div class="sparks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <svg class="bolts" viewBox="0 0 300 300"><polyline class="bl b1" points="40,60 80,110 62,118 110,170"/><polyline class="bl b2" points="262,70 222,120 240,128 196,182"/><polyline class="bl b3" points="150,8 138,46 156,50 140,92"/></svg>
+      <svg class="orb" viewBox="0 0 200 200">
+        <defs><radialGradient id="og" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff"/><stop offset=".22" stop-color="#fff6c9"/><stop offset=".55" stop-color="#ffc23d"/><stop offset=".85" stop-color="#f07a0a"/><stop offset="1" stop-color="#f07a0a" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="100" cy="100" r="96" fill="url(#og)"/>
+        <g fill="none" stroke="#fff8dc" stroke-linecap="round" opacity=".75"><path d="M40 112c18-46 74-62 116-30" stroke-width="3"/><path d="M58 146c34 10 80-8 92-48" stroke-width="2.4"/><path d="M70 60c24-14 54-12 72 6" stroke-width="2"/></g>
+      </svg>
+    </div>
+    <div class="sp-flash"></div>
+    <div class="sp-media"></div>
+    <p class="sp-hi" id="sp-hi"></p>
+    <p class="sp-name" id="sp-name"></p>
+  </div>
+  <main id="view"></main>
+  <nav id="tabs"></nav>
+  <div id="sheet-root"></div>
+  <div id="dialog-root"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>JavaScript is required.</noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
